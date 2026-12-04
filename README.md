@@ -147,7 +147,7 @@ Discover is currently under development.
 - [x] Cosine similarity
 - [x] Initial recommendation function
 - [x] FastAPI application setup
-- [ ] Integrate recommendation engine with FastAPI
+- [x] Integrate recommendation engine with FastAPI
 - [ ] Build React frontend
 - [ ] Connect frontend to backend
 - [ ] Integrate movie posters and additional details
