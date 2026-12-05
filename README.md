@@ -148,8 +148,8 @@ Discover is currently under development.
 - [x] Initial recommendation function
 - [x] FastAPI application setup
 - [x] Integrate recommendation engine with FastAPI
-- [ ] Build React frontend
-- [ ] Connect frontend to backend
+- [x] Build React frontend
+- [x] Connect frontend to backend
 - [ ] Integrate movie posters and additional details
 - [ ] Implement watchlist
 - [ ] Testing and deployment
