@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Our own colours and fonts. Use them in classes like bg-cream and font-display. */
+@theme {
+  --color-cream: #fffef7;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zilla Slab", Georgia, serif;
+}
