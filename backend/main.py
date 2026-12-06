@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from recommender import recommend
 from fastapi.middleware.cors import CORSMiddleware
+from tmdb import  get_movie_metadata
+
 
 app = FastAPI(telemetry={"logs": False})
 
@@ -30,4 +32,22 @@ def get_recommendations(movie_title: str):
             status_code = 404,
             detail="Movie Not Found"
         )
-    return {"recommendations": results}
+
+    enriched_results= []
+
+    for movie in results:
+        metadata = get_movie_metadata(movie["title"])
+
+        enriched_movie ={
+            **movie,
+            **(metadata or {}),
+            "tmdbId": (metadata or {}).get("tmdb_id"),
+            "posterUrl": (metadata or {}).get("poster"),
+            "overview": (metadata or {}).get("overview"),
+            "releaseDate": (metadata or {}).get("release_date"),
+            "rating": (metadata or {}).get("rating")
+        }
+
+        enriched_results.append(enriched_movie)
+
+    return {"recommendations": enriched_results}

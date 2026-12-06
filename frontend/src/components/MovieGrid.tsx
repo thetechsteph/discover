@@ -5,17 +5,20 @@ interface MovieGridProps {
     movies: Movie[];
     watchlist: Movie[];
     onToggleWatchlist: (movie: Movie) => void;
+    onOpenMovie: (movie: Movie) => void;
 }
 
-function MovieGrid({ movies, watchlist, onToggleWatchlist }: MovieGridProps) {
+// A wrapping grid of poster cards. Used on Explore and Watchlist.
+function MovieGrid({ movies, watchlist, onToggleWatchlist, onOpenMovie }: MovieGridProps) {
     return (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-6 gap-y-9">
             {movies.map((movie) => (
                 <MovieCard
                     key={movie.id}
                     movie={movie}
-                    saved={watchlist.some((saved) => saved.id === movie.id)}
+                    saved={watchlist.some((saved) => saved.title === movie.title)}
                     onToggleSave={onToggleWatchlist}
+                    onOpen={onOpenMovie}
                 />
             ))}
         </div>

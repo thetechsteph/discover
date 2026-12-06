@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import NavBar from "./components/NavBar";
+import MovieDetail from "./components/MovieDetail";
 import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import Watchlist from "./pages/Watchlist";
@@ -11,26 +12,41 @@ import type { Page } from "./types/page";
 function App() {
   const [page, setPage] = useState<Page>("home");
 
-  // Search state lives here so Home and Explore can share it
+  // Search state lives here so Home and the movie pop-up can share it
   const [searchedTitle, setSearchedTitle] = useState("");
   const [recommendations, setRecommendations] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const [watchlist, setWatchlist] = useState<Movie[]>(loadWatchlist);
+  const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+  const [toast, setToast] = useState("");
 
   // Save the watchlist in the browser whenever it changes
   useEffect(() => {
     saveWatchlist(watchlist);
   }, [watchlist]);
 
+  // Hide the little message after a moment
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(""), 1800);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   function handleNavigate(newPage: Page) {
     setPage(newPage);
     window.scrollTo(0, 0);
   }
 
-  async function handleSearch(title: string) {
+  function handleSearchClick() {
     handleNavigate("home");
+    setTimeout(() => document.getElementById("search-input")?.focus(), 50);
+  }
+
+  async function handleSearch(title: string) {
+    setSelectedMovie(null);
+    setPage("home");
     setSearchedTitle(title);
     setLoading(true);
     setError("");
@@ -48,19 +64,22 @@ function App() {
     }
   }
 
+  // Movies are matched by title, so the same film is never saved twice
   function handleToggleWatchlist(movie: Movie) {
-    const isSaved = watchlist.some((saved) => saved.id === movie.id);
+    const isSaved = watchlist.some((saved) => saved.title === movie.title);
 
     if (isSaved) {
-      setWatchlist(watchlist.filter((saved) => saved.id !== movie.id));
+      setWatchlist(watchlist.filter((saved) => saved.title !== movie.title));
+      setToast("Removed from watchlist");
     } else {
       setWatchlist([...watchlist, movie]);
+      setToast("Added to watchlist");
     }
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream font-sans text-neutral-900">
-      <NavBar page={page} onNavigate={handleNavigate} watchlistCount={watchlist.length} />
+    <div className="flex min-h-screen flex-col bg-paper font-sans text-ink">
+      <NavBar page={page} onNavigate={handleNavigate} onSearchClick={handleSearchClick} />
 
       <main className="flex-1">
         {page === "home" && (
@@ -72,23 +91,53 @@ function App() {
             watchlist={watchlist}
             onSearch={handleSearch}
             onToggleWatchlist={handleToggleWatchlist}
+            onOpenMovie={setSelectedMovie}
           />
         )}
 
-        {page === "explore" && <Explore onSearch={handleSearch} />}
+        {page === "explore" && (
+          <Explore
+            watchlist={watchlist}
+            onToggleWatchlist={handleToggleWatchlist}
+            onOpenMovie={setSelectedMovie}
+          />
+        )}
 
         {page === "watchlist" && (
           <Watchlist
             watchlist={watchlist}
             onToggleWatchlist={handleToggleWatchlist}
+            onOpenMovie={setSelectedMovie}
             onFindMovies={() => handleNavigate("home")}
           />
         )}
       </main>
 
-      <footer className="border-t border-neutral-200 py-6 text-sm text-neutral-500">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">Discover · Movie recommendations based on films you love.</div>
+      <footer className="border-t border-line py-8 text-sm text-muted">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-5 md:px-10">
+          <span>Discover · Fade out.</span>
+          <span>Poster artwork and ratings are placeholders until TMDB is connected.</span>
+        </div>
       </footer>
+
+      {selectedMovie && (
+        <MovieDetail
+          movie={selectedMovie}
+          saved={watchlist.some((saved) => saved.title === selectedMovie.title)}
+          onToggleSave={handleToggleWatchlist}
+          onFindSimilar={handleSearch}
+          onClose={() => setSelectedMovie(null)}
+        />
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-7 left-1/2 z-[60] -translate-x-1/2 rounded-sm bg-ink px-5 py-3 text-sm text-paper"
+        >
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

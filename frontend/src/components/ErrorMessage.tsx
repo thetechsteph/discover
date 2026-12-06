@@ -5,15 +5,15 @@ interface ErrorMessageProps {
 
 function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
     return (
-        <div role="alert" className="mx-auto max-w-xl rounded-xl border border-red-200 bg-red-50 p-6 text-center">
-            <p className="font-display text-xl font-bold text-red-800">We couldn’t find recommendations</p>
-            <p className="mt-2 text-red-700">{message}</p>
+        <div role="alert" className="max-w-xl rounded-sm border border-line border-l-4 border-l-red-700 bg-paper px-6 py-5">
+            <p className="font-display text-xl font-bold">We couldn’t find recommendations</p>
+            <p className="mt-1 text-muted">{message}</p>
 
             {onRetry && (
                 <button
                     type="button"
                     onClick={onRetry}
-                    className="mt-4 rounded-lg border border-red-300 bg-white px-5 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                    className="mt-4 rounded-sm border border-ink px-4 py-2 font-display text-sm font-bold uppercase tracking-wider transition hover:bg-ink hover:text-paper"
                 >
                     Try again
                 </button>

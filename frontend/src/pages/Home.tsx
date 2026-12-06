@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SearchBar from "../components/SearchBar";
-import MovieGrid from "../components/MovieGrid";
+import MovieRail from "../components/MovieRail";
+import MovieCard from "../components/MovieCard";
 import MovieGridSkeleton from "../components/MovieGridSkeleton";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
-import { quickPicks } from "../data/starterTitles";
+import { featuredFilms, films, quickPicks } from "../data/starterTitles";
 import type { Movie } from "../types/movie";
 
 interface HomeProps {
@@ -15,13 +16,11 @@ interface HomeProps {
   watchlist: Movie[];
   onSearch: (title: string) => void;
   onToggleWatchlist: (movie: Movie) => void;
+  onOpenMovie: (movie: Movie) => void;
 }
 
-const steps = [
-  { title: "Name a film you love", text: "Start with any movie you already enjoy." },
-  { title: "Get similar films", text: "Discover finds movies with similar content." },
-  { title: "Save what looks good", text: "Build a watchlist for your next movie night." },
-];
+const eyebrow = "font-display text-[13px] font-bold uppercase tracking-[0.1em] text-muted";
+const sectionTitle = "font-display text-[clamp(34px,3.8vw,48px)] font-bold leading-[1.1] tracking-[-0.01em]";
 
 function Home({
   searchedTitle,
@@ -31,9 +30,18 @@ function Home({
   watchlist,
   onSearch,
   onToggleWatchlist,
+  onOpenMovie,
 }: HomeProps) {
   // What is typed in the search box. Starts as the last search, so it isn't lost.
   const [query, setQuery] = useState(searchedTitle);
+  const recsRef = useRef<HTMLElement>(null);
+
+  // After a search, scroll down to the recommendations
+  useEffect(() => {
+    if (searchedTitle) {
+      recsRef.current?.scrollIntoView();
+    }
+  }, [searchedTitle]);
 
   function handleQuickPick(title: string) {
     setQuery(title);
@@ -43,110 +51,155 @@ function Home({
   const hasSearched = searchedTitle !== "";
   const noResults = hasSearched && !loading && !error && recommendations.length === 0;
 
+  // The film that was searched. Use our own details if we know it, otherwise a placeholder.
+  const sourceMovie: Movie = films.find((film) => film.title === searchedTitle) ?? {
+    id: -100,
+    title: searchedTitle,
+    tags: "",
+  };
+
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pb-16 pt-14 md:pb-24 md:pt-24">
+      <section className="relative overflow-hidden pb-16 pt-14 md:pb-[88px] md:pt-24">
         {/* Light beam from the Discover logo */}
         <div
           aria-hidden="true"
-          className="absolute right-0 top-16 hidden h-72 w-[42%] bg-yellow-200/70 [clip-path:polygon(0_44%,100%_0,100%_100%,0_56%)] lg:block"
+          className="absolute left-[58%] right-0 top-[92px] hidden h-[300px] bg-amber [clip-path:polygon(0_44%,100%_0,100%_100%,0_56%)] min-[1100px]:block"
         />
 
-        <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-          <h1 className="max-w-2xl font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+        <div className="relative mx-auto max-w-[1200px] px-5 md:px-10">
+          <p className={eyebrow}>Fade in: AI-powered recommendations</p>
+
+          <h1 className="mb-5 mt-[18px] max-w-[15ch] font-display text-[clamp(42px,5.8vw,78px)] font-bold leading-[1.04] tracking-[-0.01em]">
             Find your next favourite film.
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg text-neutral-600">
+          <p className="mb-10 max-w-[30em] text-xl text-muted">
             Discover movies based on the films you already love.
           </p>
 
-          <div className="mt-10 max-w-2xl">
-            <SearchBar
-              value={query}
-              onChange={setQuery}
-              onSearch={onSearch}
-              loading={loading}
-            />
+          <div className="max-w-[720px]">
+            <SearchBar value={query} onChange={setQuery} onSearch={onSearch} loading={loading} />
 
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-neutral-500">Try:</span>
-              {quickPicks.map((title) => (
-                <button
-                  key={title}
-                  type="button"
-                  onClick={() => handleQuickPick(title)}
-                  className="rounded-full border border-yellow-200 bg-white px-3 py-1.5 transition hover:border-yellow-500 hover:bg-yellow-50"
-                >
-                  {title}
-                </button>
+            <p className="mt-3.5 min-h-[22px] text-sm text-muted">
+              Try{" "}
+              {quickPicks.map((title, index) => (
+                <span key={title}>
+                  <button
+                    type="button"
+                    onClick={() => handleQuickPick(title)}
+                    className="border-b border-line text-ink hover:border-amber"
+                  >
+                    {title}
+                  </button>
+                  {index < quickPicks.length - 1 ? ", " : "."}
+                </span>
               ))}
-            </div>
+            </p>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
-        {/* Loading */}
-        {loading && (
-          <section aria-busy="true">
-            <p role="status" className="mb-6 text-neutral-500">
-              Finding movies like “{searchedTitle}”...
-            </p>
-            <MovieGridSkeleton />
-          </section>
-        )}
-
-        {/* Error */}
-        {error && <ErrorMessage message={error} onRetry={() => onSearch(searchedTitle)} />}
-
-        {/* Results */}
-        {recommendations.length > 0 && (
-          <section>
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <p className="text-sm font-medium uppercase tracking-wider text-neutral-500">
-                  Because you searched for
-                </p>
-                <h2 className="font-display text-3xl font-bold md:text-4xl">{searchedTitle}</h2>
-              </div>
-              <p className="text-neutral-500">{recommendations.length} films you might love</p>
-            </div>
-
-            <MovieGrid
-              movies={recommendations}
-              watchlist={watchlist}
-              onToggleWatchlist={onToggleWatchlist}
-            />
-          </section>
-        )}
-
-        {/* Search worked but nothing came back */}
-        {noResults && (
-          <EmptyState
-            title="No recommendations yet"
-            message={`We found nothing similar to “${searchedTitle}”. Try another film.`}
+      {/* Row of films to start from */}
+      <section className="pb-[72px]">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10">
+          <MovieRail
+            eyebrow="Scene 1 · Now showing"
+            title="Movies worth discovering"
+            movies={featuredFilms}
+            watchlist={watchlist}
+            onToggleWatchlist={onToggleWatchlist}
+            onOpenMovie={onOpenMovie}
           />
-        )}
+        </div>
+      </section>
 
-        {/* Before the first search */}
-        {!hasSearched && (
-          <section>
-            <h2 className="font-display text-3xl font-bold">How Discover works</h2>
+      {/* Recommendations */}
+      <section ref={recsRef} className="scroll-mt-24 border-y border-line bg-card py-[72px]">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-10">
+          <p className={eyebrow}>Scene 2 · The recommendation</p>
+          <h2 className={`mb-3 mt-3.5 ${sectionTitle}`}>One movie. Five new discoveries.</h2>
+          <p className="mb-7 max-w-[34em] text-muted">
+            Pick a film you love and see five others worth watching next.
+          </p>
 
-            <ol className="mt-8 grid gap-6 md:grid-cols-3">
-              {steps.map((step, index) => (
-                <li key={step.title} className="border-t-2 border-yellow-500 pt-4">
-                  <p className="font-display text-3xl font-bold text-yellow-600">{index + 1}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-1 text-neutral-600">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-      </div>
+          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Choose a film you love">
+            {quickPicks.map((title) => (
+              <button
+                key={title}
+                type="button"
+                onClick={() => handleQuickPick(title)}
+                aria-pressed={title === searchedTitle}
+                className={`min-h-10 rounded-sm border px-4 py-2 text-sm font-medium transition ${
+                  title === searchedTitle
+                    ? "border-ink bg-ink text-paper"
+                    : "border-line bg-paper hover:border-ink"
+                }`}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+
+          {/* Loading */}
+          {loading && (
+            <div aria-busy="true">
+              <p role="status" className="mb-6 text-muted">
+                Finding movies like “{searchedTitle}”…
+              </p>
+              <MovieGridSkeleton />
+            </div>
+          )}
+
+          {/* Error */}
+          {error && <ErrorMessage message={error} onRetry={() => onSearch(searchedTitle)} />}
+
+          {/* Search worked but nothing came back */}
+          {noResults && (
+            <EmptyState
+              title="No recommendations yet"
+              message={`We found nothing similar to “${searchedTitle}”. Try another film.`}
+            />
+          )}
+
+          {/* Before the first search */}
+          {!hasSearched && (
+            <EmptyState
+              title="Your discoveries will appear here"
+              message="Search for a film above, or pick one of these to begin."
+            />
+          )}
+
+          {/* Results: the film you searched, then its recommendations */}
+          {recommendations.length > 0 && (
+            <div className="grid items-start gap-12 lg:grid-cols-[200px_1fr]">
+              <div className="flex max-w-[200px] flex-col gap-2.5">
+                <p className={eyebrow}>Because you loved</p>
+                <MovieCard
+                  movie={sourceMovie}
+                  saved={watchlist.some((saved) => saved.title === sourceMovie.title)}
+                  onToggleSave={onToggleWatchlist}
+                  onOpen={onOpenMovie}
+                />
+              </div>
+
+              <div className="relative grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:before:absolute lg:before:-left-7 lg:before:bottom-0 lg:before:top-0 lg:before:w-px lg:before:bg-line">
+                {recommendations.map((movie) => (
+                  <MovieCard
+                    key={movie.id}
+                    movie={movie}
+                    saved={watchlist.some((saved) => saved.title === movie.title)}
+                    onToggleSave={onToggleWatchlist}
+                    onOpen={onOpenMovie}
+                    showDescription
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
     </>
   );
 }
