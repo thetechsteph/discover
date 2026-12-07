@@ -119,8 +119,7 @@ function App() {
 
       <footer className="border-t border-line py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-5 md:px-10">
-          <span>Discover · Fade out.</span>
-          <span>Poster artwork and ratings are placeholders until TMDB is connected.</span>
+          <span>© 2026 Discover. All rights reserved.</span>
         </div>
       </footer>
 

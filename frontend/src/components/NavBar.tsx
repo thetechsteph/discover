@@ -88,9 +88,7 @@ function NavBar({ page, onNavigate, onSearchClick }: NavBarProps) {
                             <path d="M20 20l-3.5-3.5" />
                         </svg>
                     </button>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-sm font-medium text-paper" aria-label="Your profile">
-                        A
-                    </span>
+                    
                 </div>
             </nav>
         </header>

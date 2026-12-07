@@ -75,14 +75,14 @@ function Home({
     <>
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 pt-14 md:pb-[88px] md:pt-24">
-        {/* Light beam from the Discover logo */}
+       
         <div
           aria-hidden="true"
           className="absolute left-[58%] right-0 top-[92px] hidden h-[300px] bg-amber [clip-path:polygon(0_44%,100%_0,100%_100%,0_56%)] min-[1100px]:block"
         />
 
         <div className="relative mx-auto max-w-[1200px] px-5 md:px-10">
-          <p className={eyebrow}>Fade in: AI-powered recommendations</p>
+          <p className={eyebrow}>AI-powered recommendations</p>
 
           <h1 className="mb-5 mt-[18px] max-w-[15ch] font-display text-[clamp(42px,5.8vw,78px)] font-bold leading-[1.04] tracking-[-0.01em]">
             Find your next favourite film.
@@ -118,7 +118,7 @@ function Home({
       <section className="pb-[72px]">
         <div className="mx-auto max-w-[1200px] px-5 md:px-10">
           <MovieRail
-            eyebrow="Scene 1 · Now showing"
+            eyebrow="Now showing"
             title="Movies worth discovering"
             movies={featuredMovies}
             watchlist={watchlist}
@@ -131,7 +131,7 @@ function Home({
       {/* Recommendations */}
       <section ref={recsRef} className="scroll-mt-24 border-y border-line bg-card py-[72px]">
         <div className="mx-auto max-w-[1200px] px-5 md:px-10">
-          <p className={eyebrow}>Scene 2 · The recommendation</p>
+          <p className={eyebrow}>The recommendation</p>
           <h2 className={`mb-3 mt-3.5 ${sectionTitle}`}>One movie. Five new discoveries.</h2>
           <p className="mb-7 max-w-[34em] text-muted">
             Pick a film you love and see five others worth watching next.
