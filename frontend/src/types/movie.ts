@@ -10,6 +10,7 @@ export interface Movie {
     genres?: string[];
 }
 
-export interface RecommendationResponse{
-    recommendations: Movie[];
+export interface RecommendationResponse {
+  sourceMovie: Movie;
+  recommendations: Movie[];
 }

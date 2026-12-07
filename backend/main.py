@@ -34,6 +34,8 @@ def get_recommendations(movie_title: str):
         )
 
     enriched_results= []
+    
+    source_metadata = get_movie_metadata(movie_title)
 
     for movie in results:
         metadata = get_movie_metadata(movie["title"])
@@ -50,4 +52,19 @@ def get_recommendations(movie_title: str):
 
         enriched_results.append(enriched_movie)
 
-    return {"recommendations": enriched_results}
+        source_movie = {
+           "id": (source_metadata or {}).get("tmdb_id", -1),
+           "title": movie_title,
+           "tags": "",
+           "tmdbId": (source_metadata or {}).get("tmdb_id"),
+           "posterUrl": (source_metadata or {}).get("poster"),
+           "overview": (source_metadata or {}).get("overview"),
+           "releaseDate": (source_metadata or {}).get("release_date"),
+           "rating": (source_metadata or {}).get("rating"),
+           "genres": (source_metadata or {}).get("genres", [])
+        }
+
+    return {
+    "sourceMovie": source_movie,
+    "recommendations": enriched_results
+}

@@ -14,6 +14,7 @@ interface HomeProps {
   loading: boolean;
   error: string;
   watchlist: Movie[];
+  sourceMovie: Movie | null;
   onSearch: (title: string) => void;
   onToggleWatchlist: (movie: Movie) => void;
   onOpenMovie: (movie: Movie) => void;
@@ -25,6 +26,7 @@ const sectionTitle = "font-display text-[clamp(34px,3.8vw,48px)] font-bold leadi
 function Home({
   searchedTitle,
   recommendations,
+  sourceMovie,
   loading,
   error,
   watchlist,
@@ -51,12 +53,6 @@ function Home({
   const hasSearched = searchedTitle !== "";
   const noResults = hasSearched && !loading && !error && recommendations.length === 0;
 
-  // The film that was searched. Use our own details if we know it, otherwise a placeholder.
-  const sourceMovie: Movie = films.find((film) => film.title === searchedTitle) ?? {
-    id: -100,
-    title: searchedTitle,
-    tags: "",
-  };
 
   return (
     <>
@@ -176,12 +172,14 @@ function Home({
             <div className="grid items-start gap-12 lg:grid-cols-[200px_1fr]">
               <div className="flex max-w-[200px] flex-col gap-2.5">
                 <p className={eyebrow}>Because you loved</p>
-                <MovieCard
-                  movie={sourceMovie}
-                  saved={watchlist.some((saved) => saved.title === sourceMovie.title)}
-                  onToggleSave={onToggleWatchlist}
-                  onOpen={onOpenMovie}
-                />
+                {sourceMovie && (
+                    <MovieCard
+                      movie={sourceMovie}
+                      saved={watchlist.some((saved) => saved.title === sourceMovie.title)}
+                      onToggleSave={onToggleWatchlist}
+                      onOpen={onOpenMovie}
+                    />
+                 )}
               </div>
 
               <div className="relative grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:before:absolute lg:before:-left-7 lg:before:bottom-0 lg:before:top-0 lg:before:w-px lg:before:bg-line">

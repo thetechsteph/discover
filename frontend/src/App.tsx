@@ -20,6 +20,7 @@ function App() {
 
   const [watchlist, setWatchlist] = useState<Movie[]>(loadWatchlist);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+  const [sourceMovie, setSourceMovie] = useState<Movie | null>(null);
   const [toast, setToast] = useState("");
 
   // Save the watchlist in the browser whenever it changes
@@ -51,9 +52,11 @@ function App() {
     setLoading(true);
     setError("");
     setRecommendations([]);
+    setSourceMovie(null)
 
     try {
       const data = await getRecommendations(title);
+      setSourceMovie(data.sourceMovie);
       setRecommendations(data.recommendations);
     } catch (err) {
       setError(
@@ -85,6 +88,7 @@ function App() {
         {page === "home" && (
           <Home
             searchedTitle={searchedTitle}
+            sourceMovie={sourceMovie}
             recommendations={recommendations}
             loading={loading}
             error={error}
