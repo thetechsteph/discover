@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from recommender import recommend
 from fastapi.middleware.cors import CORSMiddleware
-from tmdb import  get_movie_metadata
+from tmdb import get_movie_metadata, get_popular_movies
 
 
 app = FastAPI(telemetry={"logs": False})
@@ -68,3 +68,15 @@ def get_recommendations(movie_title: str):
     "sourceMovie": source_movie,
     "recommendations": enriched_results
 }
+
+@app.get("/explore")
+def explore_movies(page: int = 1):
+    movies = get_popular_movies(page)
+
+    if not movies:
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to fetch movies from TMDB"
+        )
+
+    return {"movies": movies}

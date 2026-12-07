@@ -83,6 +83,54 @@ def get_movie_metadata(title):
                 ]
         }
 
+    
+
     except requests.RequestException as error:
         print(f"TMDB error: {error}")
         return None
+
+
+def get_popular_movies(page=1):
+    try:
+        response = requests.get(
+            f"{BASE_URL}/discover/movie",
+            headers=HEADERS,
+            params={
+                "sort_by": "popularity.desc",
+                "include_adult": False,
+                "page": page
+            },
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        results = response.json().get("results", [])
+        genre_map = get_genres()
+
+        return [
+            {
+                "id": movie["id"],
+                "title": movie["title"],
+                "tags": "",
+                "tmdbId": movie["id"],
+                "posterUrl": (
+                    f"{IMAGE_URL}{movie['poster_path']}"
+                    if movie.get("poster_path")
+                    else None
+                ),
+                "overview": movie.get("overview"),
+                "releaseDate": movie.get("release_date"),
+                "rating": movie.get("vote_average"),
+                "genres": [
+                    genre_map[genre_id]
+                    for genre_id in movie.get("genre_ids", [])
+                    if genre_id in genre_map
+                ]
+            }
+            for movie in results
+        ]
+
+    except requests.RequestException as error:
+        print(f"TMDB discovery error: {error}")
+        return []

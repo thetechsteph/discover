@@ -5,8 +5,9 @@ import MovieCard from "../components/MovieCard";
 import MovieGridSkeleton from "../components/MovieGridSkeleton";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
-import { featuredFilms, films, quickPicks } from "../data/starterTitles";
+import { quickPicks } from "../data/starterTitles";
 import type { Movie } from "../types/movie";
+import { getExploreMovies } from "../services/api";
 
 interface HomeProps {
   searchedTitle: string;
@@ -36,7 +37,21 @@ function Home({
 }: HomeProps) {
   // What is typed in the search box. Starts as the last search, so it isn't lost.
   const [query, setQuery] = useState(searchedTitle);
+  const [featuredMovies, setFeaturedMovies] = useState<Movie[]>([]);
   const recsRef = useRef<HTMLElement>(null);
+
+   useEffect(() => {
+  async function fetchFeaturedMovies() {
+    try {
+      const data = await getExploreMovies();
+      setFeaturedMovies(data.movies.slice(0, 10));
+    } catch (error) {
+      console.error("Failed to load featured movies:", error);
+    }
+  }
+
+  fetchFeaturedMovies();
+}, []);
 
   // After a search, scroll down to the recommendations
   useEffect(() => {
@@ -44,6 +59,8 @@ function Home({
       recsRef.current?.scrollIntoView();
     }
   }, [searchedTitle]);
+
+ 
 
   function handleQuickPick(title: string) {
     setQuery(title);
@@ -103,7 +120,7 @@ function Home({
           <MovieRail
             eyebrow="Scene 1 · Now showing"
             title="Movies worth discovering"
-            movies={featuredFilms}
+            movies={featuredMovies}
             watchlist={watchlist}
             onToggleWatchlist={onToggleWatchlist}
             onOpenMovie={onOpenMovie}
