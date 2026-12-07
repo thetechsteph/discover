@@ -1,29 +1,22 @@
-# 🎬 Discover
+# Discover
 
 **Discover movies you'll love, based on the movies you already enjoy.**
 
-Discover is a content-based movie recommendation system designed to help users find movies similar to their interests. It analyses movie information such as genres, keywords, plot descriptions, cast, and directors to identify and recommend similar titles.
+Discover is a content-based movie recommendation system that helps users find films similar to their interests. It analyses movie information such as genres, keywords, plot descriptions, cast, and directors to identify and recommend related titles.
 
-The project combines machine learning with web development to create a movie discovery experience.
+The project combines machine learning, API integration, and web development to create an interactive movie discovery experience.
 
-## ✨ Features
+## Features
 
-### Implemented
-- Content-based movie recommendation.
-- Movie similarity analysis using TF-IDF.
-- Cosine similarity for calculating how closely movies relate.
-- Movie title matching, including approximate spelling matches.
-- Recommendations based on movie metadata.
+- **Content-based recommendations:** Find movies based on their content and characteristics.
+- **Movie similarity analysis:** Uses TF-IDF and cosine similarity to identify related films.
+- **Approximate title matching:** Handles minor spelling differences when searching for movies.
+- **Movie exploration:** Browse popular movies using TMDB's discovery API.
+- **Movie details:** Display posters, descriptions, genres, release dates, and ratings.
+- **Personal watchlist:** Save movies for later.
+- **Responsive interface:** Explore and discover movies through a React frontend.
 
-### Planned
-- Search and browse movies.
-- View movie details, including descriptions, genres, and ratings.
-- Display movie posters.
-- Recommend five similar movies.
-- Create a personal watchlist.
-- Build a responsive frontend.
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -37,34 +30,46 @@ The project combines machine learning with web development to create a movie dis
 | FastAPI | Backend API |
 | React | Frontend development |
 | TypeScript | Frontend programming language |
+| Tailwind CSS | Interface styling |
+| TMDB API | Movie metadata, posters, and discovery |
 
-## 🧠 How It Works
+## How It Works
 
 Discover uses a content-based filtering approach.
 
-Rather than relying on what other users watch, the system analyses the characteristics of movies to find titles with similar content.
+Instead of relying on other users' viewing histories, the recommendation engine analyses movie characteristics to identify films with similar content.
 
 The recommendation process follows these steps:
 
-1. **Data Collection:** Movie metadata is collected from a movie dataset.
-2. **Data Preprocessing:** Relevant information such as genres, keywords, cast, directors, and plot descriptions is extracted and cleaned.
+1. **Data Collection:** Movie metadata is collected from The Movies Dataset.
+2. **Data Preprocessing:** Relevant information, including genres, keywords, cast, directors, and plot descriptions, is extracted and cleaned.
 3. **Feature Combination:** The extracted information is combined into a single text representation called tags.
 4. **Text Vectorization:** TF-IDF converts the movie tags into numerical vectors.
-5. **Similarity Calculation:** Cosine similarity measures how closely the movie vectors relate.
-6. **Recommendation:** When a user selects a movie, the system identifies and returns the most similar movies.
+5. **Similarity Calculation:** Cosine similarity measures how closely movie vectors relate.
+6. **Recommendation:** When a user searches for a movie, the system identifies and returns five similar movies.
+7. **Metadata Enrichment:** TMDB API provides additional movie information, including posters, ratings, genres, and descriptions.
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 discover/
 │
 ├── backend/
 │   ├── main.py
-│   └── recommender.py
+│   ├── recommender.py
+│   └── tmdb.py
 │
 ├── frontend/
+│   ├── public/
+│   └── src/
 │
 ├── data/
+│   ├── movies_metadata.csv
+│   ├── credits.csv
+│   ├── keywords.csv
+│   ├── processed_movies.csv
+│   ├── tfidf_vectorizer.pkl
+│   └── movie_vectors.pkl
 │
 ├── notebooks/
 │   └── discover.ipynb
@@ -75,21 +80,19 @@ discover/
 └── README.md
 ```
 
-## ⚙️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Python 3.13
-- Node.js (for the frontend)
+- Node.js and npm
 - Git
+- A TMDB API access token
 
 ### 1. Clone the repository
 
 ```bash
 git clone <your-repository-url>
-```
-
-```bash
 cd discover
 ```
 
@@ -111,7 +114,19 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Start the backend
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+TMDB_ACCESS_TOKEN=your_tmdb_access_token
+```
+
+Keep your actual API token private. Do not commit your `.env` file to GitHub.
+
+### 5. Start the backend
+
+From the project root:
 
 ```powershell
 cd backend
@@ -130,15 +145,29 @@ Interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-## 📊 Dataset
+### 6. Start the frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL provided by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## Dataset
 
 The recommendation engine uses **The Movies Dataset** by Rounak Banik, available on Kaggle.
 
-The dataset provides movie metadata, credits, and keywords used to build the recommendation system.
+The dataset contains movie metadata, credits, and keywords used to build the recommendation engine.
 
-## 🚧 Development Status
-
-Discover is currently under development.
+## Development Status
 
 - [x] Dataset collection
 - [x] Data cleaning and preprocessing
@@ -146,18 +175,29 @@ Discover is currently under development.
 - [x] TF-IDF vectorization
 - [x] Cosine similarity
 - [x] Initial recommendation function
+- [x] Approximate movie title matching
 - [x] FastAPI application setup
-- [x] Integrate recommendation engine with FastAPI
-- [x] Build React frontend
-- [x] Connect frontend to backend
-- [ ] Integrate movie posters and additional details
-- [ ] Implement watchlist
-- [ ] Testing and deployment
+- [x] Integration of recommendation engine with FastAPI
+- [x] React frontend development
+- [x] Frontend and backend integration
+- [x] TMDB API integration
+- [x] Movie posters and metadata
+- [x] Movie exploration
+- [x] Watchlist functionality
+- [ ] Final testing and deployment
 
-## 🎯 Project Goal
+## Project Goal
 
-Build a functional movie recommendation platform that combines machine learning, backend development, and frontend engineering into one application.
+Build a functional movie recommendation platform that brings together machine learning, API development, and frontend engineering.
 
 ---
 
 **Built as Project 001 of my 100 Projects journey.**
+
+### Credits and Attribution
+
+Movie metadata and images are provided through the TMDB API.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+The Movies Dataset is provided by Rounak Banik on Kaggle. Please refer to the dataset's licence and terms for attribution and usage requirements.
