@@ -18,6 +18,25 @@ HEADERS = {
     "accept": "application/json"
 }
 
+def get_genres():
+    try:
+        response = requests.get(
+            f"{BASE_URL}/genre/movie/list",
+            headers=HEADERS,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        return {
+            genre["id"]: genre["name"]
+            for genre in response.json().get("genres", [])
+        }
+
+    except requests.RequestException as error:
+        print(f"Genre error: {error}")
+        return {}
+
 def get_movie_metadata(title):
 
     if not TMDB_TOKEN:
@@ -44,6 +63,7 @@ def get_movie_metadata(title):
             return None 
 
         movie = results[0]
+        genre_map = get_genres()
 
         return{
                "tmdb_id": movie["id"],
@@ -56,7 +76,11 @@ def get_movie_metadata(title):
                "overview": movie.get("overview"),
                "release_date": movie.get("release_date"),
                "rating": movie.get("vote_average"),
-               "genre_id": movie.get("genre_ids", [])
+               "genres": [
+                   genre_map[genre_id]
+                   for genre_id in movie.get("genre_ids", [])
+                   if genre_id in genre_map
+                ]
         }
 
     except requests.RequestException as error:

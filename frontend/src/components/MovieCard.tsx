@@ -16,7 +16,7 @@ interface MovieCardProps {
 function MovieCard({ movie, saved, onToggleSave, onOpen, showDescription = false }: MovieCardProps) {
     const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : undefined;
     const genre = movie.genres && movie.genres.length > 0 ? movie.genres[0] : NO_GENRE;
-    const rating = movie.rating !== undefined ? movie.rating.toFixed(1) : "—";
+    const rating = movie.rating != null ? movie.rating.toFixed(1) : "—";
 
     return (
         <article className="flex min-w-0 flex-col gap-3">

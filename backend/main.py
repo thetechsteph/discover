@@ -38,14 +38,14 @@ def get_recommendations(movie_title: str):
     for movie in results:
         metadata = get_movie_metadata(movie["title"])
 
-        enriched_movie ={
+        enriched_movie ={ 
             **movie,
-            **(metadata or {}),
-            "tmdbId": (metadata or {}).get("tmdb_id"),
-            "posterUrl": (metadata or {}).get("poster"),
-            "overview": (metadata or {}).get("overview"),
-            "releaseDate": (metadata or {}).get("release_date"),
-            "rating": (metadata or {}).get("rating")
+            "tmdbId": metadata.get("tmdb_id") if metadata else None,
+            "posterUrl": metadata.get("poster") if metadata else None,
+            "overview": metadata.get("overview") if metadata else None,
+            "releaseDate": metadata.get("release_date") if metadata else None,
+            "rating": metadata.get("rating") if metadata else None,
+            "genres": metadata.get("genres", []) if metadata else []
         }
 
         enriched_results.append(enriched_movie)
