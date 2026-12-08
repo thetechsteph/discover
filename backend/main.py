@@ -63,7 +63,7 @@ def get_recommendations(movie_title: str):
             "genres": metadata.get("genres", []) if metadata else []
         }
 
-        enriched_results.append(enriched_movie).main
+        enriched_results.append(enriched_movie)
 
     return {
     "sourceMovie": source_movie,
