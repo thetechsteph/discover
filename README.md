@@ -6,7 +6,7 @@ Discover is a content-based movie recommendation system that helps users find fi
 
 The project combines machine learning, API integration, and web development to create an interactive movie discovery experience.
 
-Live: https://dicover001.pxxl.click
+Live: https://dicover001.netlify.app
 ## Features
 
 - **Content-based recommendations:** Find movies based on their content and characteristics.
@@ -93,7 +93,7 @@ discover/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/thetechsteph/discover.git
 cd discover
 ```
 
@@ -137,13 +137,13 @@ uvicorn main:app --reload
 The API will be available at:
 
 ```text
-http://127.0.0.1:8000
+https://discover-api-cx3o.onrender.com
 ```
 
 Interactive API documentation:
 
 ```text
-http://127.0.0.1:8000/docs
+https://discover-api-cx3o.onrender.com/docs
 ```
 
 ### 6. Start the frontend
@@ -185,7 +185,7 @@ The dataset contains movie metadata, credits, and keywords used to build the rec
 - [x] Movie posters and metadata
 - [x] Movie exploration
 - [x] Watchlist functionality
-- [ ] Final testing and deployment
+- [x] Final testing and deployment
 
 ## Project Goal
 

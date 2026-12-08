@@ -1,7 +1,7 @@
 import type { Movie, RecommendationResponse } from "../types/movie";
 
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://discover-api-cx3o.onrender.com";
 
 export async function getRecommendations(
     movieTitle: string
