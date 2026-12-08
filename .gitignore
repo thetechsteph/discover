@@ -3,7 +3,9 @@ venv/
 __pycache__/
 *.pyc
 
-data/
+data/credits.csv
+data/keywords.csv
+data/movies_metadata.csv
 .ipynb_checkpoints/
 
 
