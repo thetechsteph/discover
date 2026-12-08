@@ -17,7 +17,7 @@ interface MovieDetailProps {
 function MovieDetail({ movie, saved, onToggleSave, onFindSimilar, onClose }: MovieDetailProps) {
     const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : undefined;
     const genre = movie.genres && movie.genres.length > 0 ? movie.genres.join(", ") : "Genre";
-    const rating = movie.rating !== undefined ? movie.rating.toFixed(1) : "—";
+   const rating = movie.rating != null ? movie.rating.toFixed(1) : "—";
 
     // Close with the Escape key
     useEffect(() => {

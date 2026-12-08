@@ -61,10 +61,7 @@ function Home({
 
  
 
-  function handleQuickPick(title: string) {
-    setQuery(title);
-    onSearch(title);
-  }
+
 
   const hasSearched = searchedTitle !== "";
   const noResults = hasSearched && !loading && !error && recommendations.length === 0;
