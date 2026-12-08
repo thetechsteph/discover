@@ -6,7 +6,7 @@ Discover is a content-based movie recommendation system that helps users find fi
 
 The project combines machine learning, API integration, and web development to create an interactive movie discovery experience.
 
-Live: https://dicover001.netlify.app
+Live: https://discover.netlify.app
 ## Features
 
 - **Content-based recommendations:** Find movies based on their content and characteristics.
