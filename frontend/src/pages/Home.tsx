@@ -5,7 +5,6 @@ import MovieCard from "../components/MovieCard";
 import MovieGridSkeleton from "../components/MovieGridSkeleton";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
-import { quickPicks } from "../data/starterTitles";
 import type { Movie } from "../types/movie";
 import { getExploreMovies } from "../services/api";
 
@@ -95,21 +94,6 @@ function Home({
           <div className="max-w-[720px]">
             <SearchBar value={query} onChange={setQuery} onSearch={onSearch} loading={loading} />
 
-            <p className="mt-3.5 min-h-[22px] text-sm text-muted">
-              Try{" "}
-              {quickPicks.map((title, index) => (
-                <span key={title}>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickPick(title)}
-                    className="border-b border-line text-ink hover:border-amber"
-                  >
-                    {title}
-                  </button>
-                  {index < quickPicks.length - 1 ? ", " : "."}
-                </span>
-              ))}
-            </p>
           </div>
         </div>
       </section>
@@ -137,23 +121,6 @@ function Home({
             Pick a film you love and see five others worth watching next.
           </p>
 
-          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Choose a film you love">
-            {quickPicks.map((title) => (
-              <button
-                key={title}
-                type="button"
-                onClick={() => handleQuickPick(title)}
-                aria-pressed={title === searchedTitle}
-                className={`min-h-10 rounded-sm border px-4 py-2 text-sm font-medium transition ${
-                  title === searchedTitle
-                    ? "border-ink bg-ink text-paper"
-                    : "border-line bg-paper hover:border-ink"
-                }`}
-              >
-                {title}
-              </button>
-            ))}
-          </div>
 
           {/* Loading */}
           {loading && (

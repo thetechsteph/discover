@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
-from recommender import recommend
 from fastapi.middleware.cors import CORSMiddleware
-from tmdb import get_movie_metadata, get_popular_movies
+from backend.recommender import recommend
+from backend.tmdb import get_movie_metadata, get_popular_movies
 
 
 app = FastAPI(telemetry={"logs": False})
@@ -37,6 +37,18 @@ def get_recommendations(movie_title: str):
     
     source_metadata = get_movie_metadata(movie_title)
 
+    source_movie = {
+    "id": (source_metadata or {}).get("tmdb_id", -1),
+    "title": movie_title,
+    "tags": "",
+    "tmdbId": (source_metadata or {}).get("tmdb_id"),
+    "posterUrl": (source_metadata or {}).get("poster"),
+    "overview": (source_metadata or {}).get("overview"),
+    "releaseDate": (source_metadata or {}).get("release_date"),
+    "rating": (source_metadata or {}).get("rating"),
+    "genres": (source_metadata or {}).get("genres", [])
+}
+
     for movie in results:
         metadata = get_movie_metadata(movie["title"])
 
@@ -50,19 +62,7 @@ def get_recommendations(movie_title: str):
             "genres": metadata.get("genres", []) if metadata else []
         }
 
-        enriched_results.append(enriched_movie)
-
-        source_movie = {
-           "id": (source_metadata or {}).get("tmdb_id", -1),
-           "title": movie_title,
-           "tags": "",
-           "tmdbId": (source_metadata or {}).get("tmdb_id"),
-           "posterUrl": (source_metadata or {}).get("poster"),
-           "overview": (source_metadata or {}).get("overview"),
-           "releaseDate": (source_metadata or {}).get("release_date"),
-           "rating": (source_metadata or {}).get("rating"),
-           "genres": (source_metadata or {}).get("genres", [])
-        }
+        enriched_results.append(enriched_movie).main
 
     return {
     "sourceMovie": source_movie,

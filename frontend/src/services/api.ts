@@ -7,7 +7,7 @@ export async function getRecommendations(
     movieTitle: string
 ): Promise<RecommendationResponse>{
     const response = await fetch(
-        `${API_URL}/recommend/${encodeURIComponent(movieTitle)}`
+        `${API_URL}/recommend/${encodeURIComponent(movieTitle)}` 
     );
 
     if (!response.ok){
